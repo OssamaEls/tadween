@@ -1,6 +1,6 @@
 # For AI agents
 
-Read README.md first, then the page in `docs/` that fits the task. The guides are in Arabic; keep them in Arabic.
+Read README.md first, then the page in `docs/` that fits the task.
 
 ## Never do without the operator's clear approval
 

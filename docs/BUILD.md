@@ -1,31 +1,15 @@
-<div dir="rtl">
+# The PDF
 
-# ملف PDF
-
-تصنع الخدمة ملفات PDF بنفسها. ولصنع ملف يدويًّا:
-
-</div>
+The service makes PDFs by itself. To make one by hand:
 
 ```bash
 scripts/build-pdf.sh lesson.md -t "العنوان"
 ```
 
-<div dir="rtl">
+On Windows: `./scripts/build-pdf.ps1 lesson.md -Title "العنوان"`.
 
-وفي ويندوز:
+Pandoc turns the text into a web page, then Chrome, Chromium or Edge prints it as PDF. A browser is used because it shapes Arabic correctly.
 
-</div>
-
-```powershell
-./scripts/build-pdf.ps1 lesson.md -Title "العنوان"
-```
-
-<div dir="rtl">
-
-يحوّل Pandoc النص إلى صفحة ويب، ثم يطبعها Chrome أو Chromium أو Edge بصيغة PDF. واختير المتصفح لأنه يرسم العربية رسمًا صحيحًا.
-
-- **لتغيير الشكل:** عدّل `scripts/style.css` (حجم الورق والخط والألوان).
-- **إذا ظهر خط آخر:** تحقق من الإنترنت، فخط Amiri يُنزَّل كل مرة.
-- **إذا لم يُعثر على المتصفح:** اضبط المتغير `BROWSER_BIN` على مساره.
-
-</div>
+- **Change the look:** edit `scripts/style.css` (paper size, font, colours).
+- **Wrong font:** the Amiri font is downloaded each time. Check your internet connection.
+- **Browser not found:** set `BROWSER_BIN=/path/to/browser`.

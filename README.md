@@ -41,7 +41,7 @@ new audio ─┬─ Gemini (paid, cloud) ──── writes and formats the tex
 - **Cost:** about $0.25 per hour of audio.
 - **GPU:** not required. Cohere also runs on a fast CPU, or you can turn it off and lose only the time marks.
 
-## Where to go (guides are in Arabic)
+## Where to go
 
 | I want to… | Read |
 |---|---|
