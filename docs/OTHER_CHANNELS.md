@@ -1,37 +1,41 @@
-# Follow another channel
+<div dir="rtl">
 
-Ask the channel's owner where appropriate, and tell your readers the text is automatic.
+# متابعة قناة أخرى
 
-## Usually enough: edit `config.toml`
+استأذن صاحب القناة حيث يلزم، وأخبر القراء أن النص آلي.
 
-| Setting | Change it to |
+## يكفي غالبًا تعديل `config.toml`
+
+| الإعداد | غيّره إلى |
 |---|---|
-| `source.channel` | the public channel name, without @ |
-| `source.speaker` | the speaker's name |
-| `titles.marker` | a symbol to remove from titles, or `""` |
-| `titles.continuation_words` | words that mean "continues the previous audio", or `[]` |
-| `prompt.lecture` | a sentence that tells the model what the audio is |
-| `post.note` | the note under each post |
-| `paths.data`, `paths.session`, `paths.index` | new folders, if you follow two channels on one computer |
+| `source.channel` | اسم القناة العامة بلا @ |
+| `source.speaker` | اسم المتكلم |
+| `titles.marker` | رمز يُحذف من العناوين، أو `""` |
+| `titles.continuation_words` | الكلمات الدالة على التتمة، أو `[]` |
+| `prompt.lecture` | جملة تخبر النموذج بموضوع الصوت |
+| `post.note` | الملاحظة أسفل كل منشور |
+| `paths.data` و`paths.session` و`paths.index` | مجلدات جديدة، إن تابعت قناتين على جهاز واحد |
 
-Following two channels means two copies of the project, each with its own `.env`. Give each its own login and target channel.
+متابعة قناتين تعني نسختين من المشروع، لكل واحدة ملف `.env` وتسجيل دخول وقناة نشر.
 
-## Sometimes needed: edit the code
+## وقد يلزم تعديل الشيفرة
 
-This channel posts a title as text, then the audio. If yours is different, change these in `scripts/watch.py`:
+القناة الحالية تنشر العنوان نصًّا ثم الصوت. فإن اختلفت قناتك، فعدّل هذه الدوال في `scripts/watch.py`:
 
-| Difference | Function |
+| الاختلاف | الدالة |
 |---|---|
-| The title is in the caption or file name | `find_title`, `classify` |
-| Continuations are marked another way | `classify` |
-| Forwarded audios should count | `classify`, `find_title`, `previous_audio` |
-| Videos should count | `is_audio` (ffmpeg already extracts the sound) |
-| The post should look different | `caption`, `post_files` |
+| العنوان في وصف الصوت أو اسم الملف | `find_title` و`classify` |
+| التتمة تُعرف بطريقة أخرى | `classify` |
+| تريد المقاطع المعاد توجيهها | `classify` و`find_title` و`previous_audio` |
+| تريد المقاطع المرئية | `is_audio` (برنامج ffmpeg يستخرج الصوت) |
+| تريد شكلًا آخر للمنشور | `caption` و`post_files` |
 
-Not Arabic? Also change the prompts in `scripts/transcribe.py`, the right-to-left layout in `scripts/build-pdf.sh`, and the language `ar` in `scripts/local_asr_transcribe.py`. Cohere's model here is for Arabic and English.
+إن لم تكن الدروس بالعربية، فغيّر أيضًا التعليمات في `scripts/transcribe.py`، واتجاه الصفحة في `scripts/build-pdf.sh`، ورمز اللغة `ar` في `scripts/local_asr_transcribe.py`. ونموذج Cohere هذا للعربية والإنجليزية.
 
-## Or ask your AI agent
+## أو اطلب ذلك من وكيل الذكاء الاصطناعي
 
-Fill in the brackets and paste:
+املأ ما بين الأقواس والصق النص:
 
-> Read AGENTS.md and docs/OTHER_CHANNELS.md. I want this project to follow the Telegram channel [NAME]. The speaker is [SPEAKER]. Here is how the channel posts: [title before the audio / title in the caption / …]. Here is how it marks continuations: [HOW, or "it has none"]. Make config.toml for it. Change the code only if the settings cannot do it, and add tests for what you change. Run the tests. Then give me the `backfill --dry-run` command to check. Do not run `login`, `backfill` without `--dry-run`, or `run`.
+> اقرأ AGENTS.md وdocs/OTHER_CHANNELS.md. أريد أن يتابع هذا المشروع قناة تيليجرام [اسم القناة]، والمتكلم فيها [الاسم]. طريقة النشر فيها: [العنوان قبل الصوت / العنوان في الوصف / …]. وتُعرف التتمة بـ[الطريقة، أو «لا توجد»]. أنشئ ملف config.toml لها، ولا تغيّر الشيفرة إلا إذا لم تكفِ الإعدادات، وأضف اختبارات لما تغيّره، ثم شغّل الاختبارات. وأعطني بعدها أمر المعاينة (backfill مع dry-run). ولا تشغّل login ولا run، ولا backfill بغير dry-run.
+
+</div>

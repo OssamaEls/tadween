@@ -1,32 +1,41 @@
-# Handover: restart the service if it stops
+<div dir="rtl">
 
-**First check that the original is really stopped.** Two running copies post every lesson twice.
+# تسليم الخدمة: كيف تعيد تشغيلها إذا توقفت
 
-1. Follow [Setup](SETUP.md). Keep the settings as they are: they already point to @doros_alkulify.
-2. Choose where to post:
-   - **Your own channel:** nothing more to ask.
-   - **The existing channel:** its owner must add your bot as an admin.
-3. Find the last lesson posted, then queue what came after it:
+**تأكد أولًا أن الخدمة الأصلية متوقفة فعلًا.** فلو عملت نسختان معًا وكانتا تنشران في القناة نفسها، نُشر كل درس مرتين.
 
-   ```bash
-   .venv/bin/python scripts/watch.py backfill --days 7 --dry-run
-   .venv/bin/python scripts/watch.py backfill --days 7
-   ```
+1. اتبع [التثبيت](SETUP.md)، واترك الإعدادات كما هي، فهي موجهة إلى قناة doros_alkulify.
+2. اختر أين تنشر:
+   - **قناتك أنت:** لا تحتاج إلى إذن أحد في النشر فيها.
+   - **القناة الحالية:** يلزم أن يضيف صاحبها البوت الخاص بك مشرفًا.
+3. ابحث عن آخر درس نُشر، ثم ضع ما بعده في القائمة:
 
-   Choose the number of days with care: every queued lesson is paid for and posted, even if the old service already posted it.
-4. Start the service (Setup, step 7).
+</div>
 
-## What is not in this repository
+```bash
+.venv/bin/python scripts/watch.py backfill --days 7 --dry-run
+.venv/bin/python scripts/watch.py backfill --days 7
+```
 
-Each operator makes their own:
+<div dir="rtl">
 
-- keys and the bot token (`.env`)
-- the Telegram login file (`data/telegram/user.session`). Whoever holds it controls that Telegram account. **Never share it.**
-- the queue and search index. They start empty. Transcripts already posted stay on Telegram.
+اختر عدد الأيام بعناية، فكل درس في القائمة تُدفع تكلفته ويُنشر، ولو كانت الخدمة القديمة قد نشرته.
 
-## If Gemini Hydrogen is no longer available
+4. شغّل الخدمة (الخطوة ٧ في التثبيت).
 
-Set another Gemini model name in `config.toml`, or use Qwen:
+## ما ليس في هذا المستودع
+
+كل مشغّل ينشئ ما يخصه:
+
+- المفاتيح ورمز البوت (ملف `.env`).
+- ملف الدخول إلى تيليجرام (`data/telegram/user.session`). ومن حصل عليه تحكم في ذلك الحساب، **فلا تشاركه أبدًا**.
+- قائمة الانتظار وفهرس البحث، ويبدآن فارغين. أما التفريغات المنشورة فباقية في تيليجرام.
+
+## إذا لم يعد نموذج Gemini Hydrogen متاحًا
+
+ضع في `config.toml` اسم نموذج آخر من Gemini، أو استعمل Qwen:
+
+</div>
 
 ```toml
 [cloud]
@@ -34,4 +43,8 @@ method = "single"
 model = "qwen/qwen3.8-omni-flash"
 ```
 
-Also change the word Gemini in `[post]`. Qwen makes more mistakes: see the [benchmark](../benchmark/README.md). It accepts audios of up to about 55 minutes.
+<div dir="rtl">
+
+وضع مفتاح `OPENROUTER_API_KEY` في `.env`، وغيّر كلمة Gemini تحت `[post]`. وQwen أكثر خطأً، انظر [المقارنة](../benchmark/README.md)، ويقبل مقاطع تصل إلى نحو 55 دقيقة.
+
+</div>
