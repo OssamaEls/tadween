@@ -1,0 +1,17 @@
+{
+  "engine": "omni",
+  "model": "qwen3-omni-30b-a3b-instruct",
+  "glossary": null,
+  "glossary_terms": 0,
+  "chunks": 104,
+  "min_chunk": 18.0,
+  "max_chunk": 28.0,
+  "batch": 8,
+  "audio_seconds": 2345.1,
+  "load_seconds": 2.2,
+  "asr_seconds": 212.6,
+  "rtf": 0.0906,
+  "empty": 0,
+  "truncated": 0,
+  "words": 4299
+}

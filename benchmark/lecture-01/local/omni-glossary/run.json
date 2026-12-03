@@ -1,0 +1,17 @@
+{
+  "engine": "omni",
+  "model": "qwen3-omni-30b-a3b-instruct",
+  "glossary": "data/glossary/barbahari.txt",
+  "glossary_terms": 25,
+  "chunks": 104,
+  "min_chunk": 18.0,
+  "max_chunk": 28.0,
+  "batch": 8,
+  "audio_seconds": 2345.1,
+  "load_seconds": 2.2,
+  "asr_seconds": 209.9,
+  "rtf": 0.0895,
+  "empty": 0,
+  "truncated": 0,
+  "words": 4341
+}

@@ -1,0 +1,17 @@
+{
+  "engine": "whisper",
+  "model": "models/whisper-large-v3",
+  "glossary": "data/glossary/barbahari.txt",
+  "glossary_terms": 25,
+  "chunks": 104,
+  "min_chunk": 18.0,
+  "max_chunk": 28.0,
+  "batch": 8,
+  "audio_seconds": 2345.1,
+  "load_seconds": 3.7,
+  "asr_seconds": 76.4,
+  "rtf": 0.0326,
+  "empty": 0,
+  "truncated": 0,
+  "words": 4245
+}

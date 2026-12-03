@@ -1,0 +1,28 @@
+# Names and book titles for the Barbahari series (one per line; lines starting with # are ignored).
+# Fed to Whisper as its initial prompt and to Qwen3-Omni in its system prompt, to bias rare names.
+# Built 2026-11-27 from the cloud transcripts of lecture 1. Keep it short: Whisper uses at most ~220 tokens.
+شرح السنة
+عقيدة البربهاري
+أبو محمد البربهاري
+الحسن بن علي بن خلف البربهاري
+طبقات الحنابلة
+ابن أبي يعلى
+سبط ابن الجوزي
+ابن الجوزي
+ابن بطة
+غلام خليل
+أصول السنة
+الإمام أحمد بن حنبل
+أبو الحسن الأشعري
+ابن تيمية
+ابن القيم
+ابن رجب
+ابن مفلح
+ابن كثير
+الذهبي
+ابن حجر العسقلاني
+ابن خلكان
+ابن الزاغوني
+ابن أبي داود
+ابن أبي زيد القيرواني
+نظرة المتحامل

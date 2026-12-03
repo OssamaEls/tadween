@@ -1,0 +1,17 @@
+{
+  "engine": "whisper",
+  "model": "models/whisper-large-v3",
+  "glossary": null,
+  "glossary_terms": 0,
+  "chunks": 104,
+  "min_chunk": 18.0,
+  "max_chunk": 28.0,
+  "batch": 8,
+  "audio_seconds": 2345.1,
+  "load_seconds": 3.5,
+  "asr_seconds": 62.9,
+  "rtf": 0.0268,
+  "empty": 0,
+  "truncated": 0,
+  "words": 4222
+}

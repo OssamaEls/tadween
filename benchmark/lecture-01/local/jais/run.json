@@ -1,0 +1,22 @@
+{
+  "model": "IFM/Jais-ASR",
+  "diacritics": false,
+  "language": null,
+  "chunks": 97,
+  "min_chunk": 18.0,
+  "max_chunk": 30.0,
+  "batch": 8,
+  "audio_seconds": 2345.1,
+  "load_seconds": 9.1,
+  "asr_seconds": 127.3,
+  "rtf": 0.0543,
+  "device": "cuda:0",
+  "torch": "2.9.1+rocm7.1.0.git351ff442",
+  "languages": {
+    "SA": 15,
+    "MR": 10,
+    "msa": 72
+  },
+  "refused": 0,
+  "truncated": 0
+}
