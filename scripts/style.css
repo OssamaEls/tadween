@@ -1,0 +1,91 @@
+/* Arabic (RTL) transcript styling — see BUILD.md */
+@import url("https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+
+@page {
+  size: A4;
+  margin: 2cm;
+}
+
+html {
+  direction: rtl;
+}
+
+body {
+  font-family: "Amiri", "Traditional Arabic", "Arabic Typesetting", serif;
+  font-size: 15pt;
+  line-height: 1.9;
+  text-align: justify;
+  color: #111;
+  background: #fff;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* The document starts with its own "#" heading; hide Pandoc's title block. */
+header#title-block-header {
+  display: none;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: right;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h1 { font-size: 22pt; text-align: center; margin: 0 0 1em; }
+h2 { font-size: 18pt; margin: 1.4em 0 0.5em; }
+h3 { font-size: 16pt; margin: 1.2em 0 0.4em; }
+
+p {
+  margin: 0 0 0.8em;
+  orphans: 3;
+  widows: 3;
+}
+
+blockquote {
+  margin: 1em 0;
+  padding: 0.5em 1em;
+  border-right: 4px solid #8a6d3b;
+  border-left: none;
+  background: #f7f3ea;
+  break-inside: avoid;
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #ccc;
+  margin: 1.5em 0;
+}
+
+/* Paragraph timestamps (transcript.ts.md) */
+.ts {
+  font-size: 9pt;
+  color: #8a8a8a;
+  font-family: monospace;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Suggested fixes (annotated.md from scripts/suggest_fixes.py) */
+mark {
+  background: #fde68a;
+  padding: 0 0.1em;
+  border-radius: 2px;
+}
+section.footnotes {
+  font-size: 11pt;
+  line-height: 1.6;
+  border-top: 1px solid #ccc;
+  margin-top: 2em;
+}
+
+/* Font-size highlights (transcript-emphasis.md from scripts/gemini_transcribe.py) */
+.big   { font-size: 1.2em; }
+.small { font-size: 0.85em; color: #444; }

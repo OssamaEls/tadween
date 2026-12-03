@@ -1,0 +1,11 @@
+# Local speech model (time marks). Install PyTorch for your hardware FIRST: https://pytorch.org/get-started
+# (NVIDIA, AMD ROCm or CPU build). Production uses torch 2.9.1.
+transformers==5.16.1
+librosa==1.0.1
+soundfile==0.14.0
+soxr
+numpy
+accelerate==1.16.0
+safetensors
+sentencepiece
+protobuf

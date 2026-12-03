@@ -1,0 +1,13 @@
+# Copy to ~/.config/systemd/user/tadween.service, then set both paths.
+[Unit]
+Description=tadween: transcribe new audios from a Telegram channel
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/projects/tadween
+ExecStart=%h/projects/tadween/.venv/bin/python scripts/watch.py run
+Restart=on-failure
+RestartSec=60
+
+[Install]
+WantedBy=default.target
