@@ -1,0 +1,43 @@
+# Copy to config.toml and edit. Every line is optional: these are the defaults.
+# Secrets do not go here. They go in .env (see .env.example).
+
+[source]
+channel = "doros_alkulify"               # public Telegram channel to watch, without @
+speaker = "عبد الله بن فهد الخليفي"       # written in each transcript and told to the model
+
+[titles]
+marker = "👇"                             # removed from titles
+continuation_words = ["تتمة", "تتمه", "تتمى", "تكملة", "تكمله"]   # in the file name or caption = continues the previous audio
+
+[prompt]
+# {speaker} and {title} are filled in.
+lecture = "Context: an Arabic lesson by {speaker}, titled «{title}»."
+continuation = "Context: an Arabic lesson by {speaker}. This recording is a continuation («تتمة») of the lesson «{title}»."
+
+[post]
+note = "تفريغ آلي (Gemini) يحتاج إلى مراجعة. في ملف md علامات وقت مخفية ⏱ تدل على موضع كل فقرة في الصوت."
+# Used instead when [speech] is off, because there are no time marks then.
+note_no_times = "تفريغ آلي (Gemini) يحتاج إلى مراجعة."
+
+[cloud]
+method = "gemini-batch"                   # "gemini-batch" (half price) or "single" (one direct call per audio)
+model = "gemini-4-hydrogen"               # with "single" also e.g. "qwen/qwen3.8-omni-flash" (OpenRouter)
+price_in = 0.75                           # USD per million tokens, used only for the cost log.
+price_out = 3.75                          # Gemini "single" costs double: set 1.50 and 7.50.
+estimate_per_hour = 0.25                  # USD per audio hour, used only by `backfill`
+
+[speech]                                  # local model that supplies the time marks
+enabled = true                            # false = post without time marks, no GPU needed
+model = "CohereLabs/cohere-transcribe-arabic-07-2026"   # or a folder on disk
+device = "cuda"                           # "cuda" (NVIDIA or AMD ROCm) or "cpu"
+batch = 8                                 # lower it if the GPU runs out of memory
+
+[waits]                                   # seconds
+debounce = 600                            # quiet time after the newest audio before a batch is sent
+poll = 300                                # between batch checks
+continuation = 10800                      # how long a lesson waits for its known continuations
+
+[paths]
+data = "samples/kulify"                   # audio, queue and published files
+session = "data/telegram/user"            # Telegram login file. Never share it.
+index = "data/tadween.db"                 # search index

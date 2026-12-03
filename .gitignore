@@ -1,0 +1,27 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.session
+*.session-journal
+# private settings and data
+config.toml
+config.*.toml
+!config.example.toml
+PINNED_MESSAGE.md
+/data/
+/samples/
+*.db
+*.db-wal
+*.db-shm
+# audio
+*.mp3
+*.m4a
+*.ogg
+*.aac
+*.wav
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
