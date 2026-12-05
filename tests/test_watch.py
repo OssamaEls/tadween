@@ -94,6 +94,14 @@ class Rules(Base):
     def test_merge_headings(self):
         self.assertEqual(self.w.demote("# أ\n## ب", "تتمة"), "## تتمة: أ\n### ب")
 
+    def test_continuation_word_not_doubled(self):
+        for heading, label, want in [("تتمة: أ", "تتمة 1", "## تتمة 1: أ"),
+                                     ("تتمة درس: أ", "تتمة", "## تتمة: أ"),
+                                     ("تكملة أ", "تتمة", "## تتمة: أ"),
+                                     ("تتمة", "تتمة", "## تتمة"),
+                                     ("تتمات المسائل", "تتمة", "## تتمة: تتمات المسائل")]:
+            self.assertEqual(self.w.demote(f"# {heading}", label), want)
+
 
 class SpeechOff(Base):
     extra = "[speech]\nenabled=false\n"

@@ -12,7 +12,7 @@ It was built for [@doros_alkulify](https://t.me/doros_alkulify) and posts to [@t
 
 - A full transcript of every new audio lesson, with headings and paragraphs. Qur'an verses are in ﴿ ﴾, and the text of the book being explained is set apart.
 - Styling that highlights key points, rulings and book titles.
-- Two files per lesson: a PDF to read, and an md file to review and correct.
+- Two files per lesson: a PDF to read (with a cover page, page numbers and a table of contents), and an md file to review and correct.
 - A link to the original audio in each post.
 - Hidden time marks in the md file (such as ⏱ 00:12:34) before each paragraph, so a reviewer can find the place in the audio. They do not show in the PDF.
 - A continuation («تتمة») is merged into its lesson's files. If the lesson was already posted, the new files are posted as a reply to it.

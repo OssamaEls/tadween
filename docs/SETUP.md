@@ -8,7 +8,23 @@ Tested on Linux (Ubuntu) with Python 3.12. Python 3.11 is the minimum.
 sudo apt install ffmpeg pandoc python3-venv     # pandoc 2.19 or newer
 ```
 
-Also install Google Chrome, Chromium or Edge (it makes the PDF).
+The PDF is made by Typst, which needs Pandoc 3.2 or newer and the Amiri font. No root is needed:
+
+```bash
+# Typst: one program
+curl -L https://github.com/typst/typst/releases/latest/download/typst-x86_64-unknown-linux-musl.tar.xz | tar xJ
+install -D typst-x86_64-unknown-linux-musl/typst ~/.local/bin/typst
+
+# Pandoc 3.2+, if apt's is older (pandoc --version). Kept apart from the system one.
+v=3.14; curl -L https://github.com/jgm/pandoc/releases/download/$v/pandoc-$v-linux-amd64.tar.gz | tar xz
+mkdir -p ~/.local/opt && mv pandoc-$v ~/.local/opt/pandoc
+
+# Amiri
+curl -LO https://github.com/aliftype/amiri/releases/download/1.003/Amiri-1.003.zip && unzip Amiri-1.003.zip
+mkdir -p ~/.local/share/fonts/amiri && cp Amiri-1.003/*.ttf ~/.local/share/fonts/amiri/ && fc-cache -f
+```
+
+Also install Google Chrome, Chromium or Edge if you can: it makes the PDF when Typst fails.
 
 ## 2. Install the code
 

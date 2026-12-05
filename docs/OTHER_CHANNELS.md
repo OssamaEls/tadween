@@ -28,7 +28,7 @@ This channel posts a title as text, then the audio. If yours is different, chang
 | Videos should count | `is_audio` (ffmpeg already extracts the sound) |
 | The post should look different | `caption`, `post_files` |
 
-Not Arabic? Also change the prompts in `scripts/transcribe.py`, the right-to-left layout in `scripts/build-pdf.sh`, and the language `ar` in `scripts/local_asr_transcribe.py`. Cohere's model here is for Arabic and English.
+Not Arabic? Also change the prompts in `scripts/transcribe.py`, the right-to-left layout and Arabic labels in `scripts/typst/template.typ` and `scripts/build-pdf.sh`, and the language `ar` in `scripts/local_asr_transcribe.py`. Cohere's model here is for Arabic and English.
 
 ## Or ask your AI agent
 

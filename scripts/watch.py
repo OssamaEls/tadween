@@ -268,13 +268,18 @@ def part_md(row, label):
     return md
 
 
+CONT_PREFIX = re.compile(r"^(?:تتمة|تكملة)(?:\s+(?:درس|الدرس|المجلس))?\s*[:：\-–—]?\s*")
+
+
 def demote(md, title):
-    """Continuation part: its '# …' becomes '## تتمة: …', other headings go one level down."""
+    """Continuation part: its '# …' becomes '## تتمة: …', other headings go one level down.
+    The model often starts that heading with «تتمة» itself; drop it so it is not doubled."""
     out, first = [], True
     for line in md.split("\n"):
         m = re.match(r"^(#{1,6})\s+(.*)$", line)
         if m and first and len(m.group(1)) == 1:
-            out.append(f"## {title}: {m.group(2)}")
+            rest = CONT_PREFIX.sub("", m.group(2).strip())
+            out.append(f"## {title}: {rest}" if rest else f"## {title}")
             first = False
         elif m:
             out.append("#" * min(len(m.group(1)) + 1, 6) + " " + m.group(2))
@@ -305,9 +310,16 @@ def build(c, root, parts):
     front = "---\n" + "".join(f"{k}: {json.dumps(v, ensure_ascii=False)}\n" for k, v in fm.items()) + "---\n\n"
     md_path = pub / f"{root['msg_id']}-{slug(root['title'])}.md"
     md_path.write_text(front + body.strip() + "\n", encoding="utf-8")
-    subprocess.run([str(HERE / "build-pdf.sh"), str(md_path), "-t", root["title"]], check=True,
-                   stdout=subprocess.DEVNULL)
-    md_path.with_suffix(".html").unlink(missing_ok=True)
+    # Typst (cover page, contents, page numbers); headless Chrome if it fails.
+    try:
+        subprocess.run([str(HERE / "build-pdf-typst.sh"), str(md_path)], check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    except (subprocess.CalledProcessError, OSError) as e:
+        err = (getattr(e, "stderr", None) or str(e)).strip()[-500:]
+        log(f"typst PDF failed for {md_path.name}, falling back to Chrome: {err}")
+        subprocess.run([str(HERE / "build-pdf.sh"), str(md_path), "-t", root["title"]], check=True,
+                       stdout=subprocess.DEVNULL)
+        md_path.with_suffix(".html").unlink(missing_ok=True)
     return md_path, md_path.with_suffix(".pdf")
 
 
