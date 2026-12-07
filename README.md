@@ -38,6 +38,7 @@ new audio ─┬─ Gemini (paid, cloud) ──── writes and formats the tex
            └─ Cohere (free, local) ──── supplies the times ──────────┴─ text file + PDF ─ Telegram bot posts them
 ```
 
+- **PDF:** made by [Typst](https://typst.app) from a template contributed by a brother who follows the channel. No browser needed.
 - **Cost:** about $0.25 per hour of audio.
 - **GPU:** not required. Cohere also runs on a fast CPU, or you can turn it off and lose only the time marks.
 
