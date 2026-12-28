@@ -11,7 +11,8 @@ Settings: config.toml. Secrets: .env. Run only ONE copy per target channel, or l
 
 Rules:
 - forwarded messages and non-audio posts are ignored;
-- the title is the nearest plain-text post since the previous audio;
+- the title is the nearest plain-text post since the previous audio that has the title marker or shares
+  a word with the audio's file name; if there is none, the file name itself;
 - continuation: a reply to an audio, or an audio whose file name/title/caption has a continuation word
   (then it continues the previous audio). Continuations are merged into the parent's files; if the
   parent was already posted, the merged files are posted as a reply to it.
@@ -123,15 +124,37 @@ def clean_title(text):
     return t[:200]
 
 
+def name_title(f):
+    """Title from the audio's file name (tag title if there is none), or '' if neither exists."""
+    stem = re.sub(r"[\u200e\u200f\u2066-\u2069\u202a-\u202e]", "", Path(f.name or "").stem)
+    return clean_title(stem.replace("_", " ")) or clean_title(f.title or "")
+
+
+def title_words(text):
+    """Normalised Arabic words that can link a title to a file name (no numbers, no particles like من/في)."""
+    from textalign import key
+    return {k for k in map(key, re.findall(r"[^\W_]+", text)) if re.fullmatch(r"[\u0621-\u064a]{3,}", k)}
+
+
+def is_title(text, name):
+    """A text post is the audio's title if it has the marker or shares a word with the file name.
+    A file name without Arabic words (AUD-2026.m4a) gives nothing to compare, so the post is accepted."""
+    marker, want = CFG["titles"]["marker"], title_words(name)
+    return bool(marker and marker in text) or not want or bool(want & title_words(text))
+
+
 async def find_title(client, m):
-    """Nearest plain-text post before m, stopping at the previous audio."""
+    """Nearest plain-text post before m that is_title() accepts, stopping at the previous audio."""
+    name = name_title(m.file)
     async for p in client.iter_messages(SOURCE, max_id=m.id, limit=8):
         if is_audio(p) and not p.fwd_from:
             return None
         if p.fwd_from or getattr(p, "action", None):
             continue
         if p.media is None and p.message and "http" not in p.message:
-            return clean_title(p.message)
+            if is_title(p.message, name):
+                return clean_title(p.message)
+            log(f"title of {m.id}: skipped unrelated post {p.id}")
     return None
 
 
@@ -169,8 +192,7 @@ async def classify(client, c, m, depth=0, download=True):
             rootrow = c.execute("select title from audio where msg_id=?", (root,)).fetchone()
             row.update(kind="cont", parent_id=root, title=f"{rootrow['title']} — تتمة")
     if row["title"] is None:
-        row["title"] = (await find_title(client, m)) or clean_title(
-            f.title or Path(f.name or f"audio {m.id}").stem.replace("_", " "))
+        row["title"] = (await find_title(client, m)) or name_title(f) or f"audio {m.id}"
     return row
 
 

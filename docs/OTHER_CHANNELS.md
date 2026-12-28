@@ -8,7 +8,7 @@ Ask the channel's owner where appropriate, and tell your readers the text is aut
 |---|---|
 | `source.channel` | the public channel name, without @ |
 | `source.speaker` | the speaker's name |
-| `titles.marker` | a symbol to remove from titles, or `""` |
+| `titles.marker` | a symbol that marks a post as a title (it is removed from the title), or `""` |
 | `titles.continuation_words` | words that mean "continues the previous audio", or `[]` |
 | `prompt.lecture` | a sentence that tells the model what the audio is |
 | `post.note` | the note under each post |

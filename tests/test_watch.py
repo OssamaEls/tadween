@@ -59,6 +59,20 @@ class Base(unittest.TestCase):
 
 
 class Rules(Base):
+    def test_unrelated_post_is_not_the_title(self):
+        name = "\u200e\u2068الصحيح_المسند_من_آثار_العشرة_26\u2069.m4a"
+        stray = msg(2, "سلام عليكم ورحمة الله انشر فاتورتي من فضلك")
+        m = msg(3, audio=True, name=name)
+        title = lambda *ms: self.classify(Client(*ms, m), m)["title"]
+        self.assertEqual(title(stray), "الصحيح المسند من آثار العشرة 26")
+        self.assertEqual(title(msg(1, "الصحيح المسند (26)"), stray), "الصحيح المسند (26)")
+        self.assertEqual(title(msg(1, "مجلس جديد 👇"), stray), "مجلس جديد")
+
+    def test_generic_file_name_keeps_nearest_post(self):
+        for name in ("AUD-2026.m4a", None):
+            m = msg(2, audio=True, name=name)
+            self.assertEqual(self.classify(Client(msg(1, "درس الفقه"), m), m)["title"], "درس الفقه")
+
     def test_title_marker_removed(self):
         m = msg(2, audio=True, name="a.m4a")
         self.assertEqual(self.classify(Client(msg(1, "درس  الفقه 👇"), m), m)["title"], "درس الفقه")

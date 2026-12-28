@@ -6,7 +6,7 @@ channel = "doros_alkulify"               # public Telegram channel to watch, wit
 speaker = "عبد الله بن فهد الخليفي"       # written in each transcript and told to the model
 
 [titles]
-marker = "👇"                             # removed from titles
+marker = "👇"                             # a post with it is always a title; removed from titles
 continuation_words = ["تتمة", "تتمه", "تتمى", "تكملة", "تكمله"]   # in the file name or caption = continues the previous audio
 
 [prompt]
